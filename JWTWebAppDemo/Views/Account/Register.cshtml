@@ -1,0 +1,40 @@
+﻿@using JWTWebAppDemo.ViewModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model RegisterViewModel
+@if(ViewBag.Message!=null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>Message!</strong> @ViewBag.Message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<div class="container d-flex justify-content-center">
+    <div class="p-4 bg-body-secondary">
+
+        <h1 class="p-2 bg-body-tertiary">Resiter User</h1>
+        <form method="post">
+            <div>
+                    <label asp-for="UserName" class="form-label"></label>
+                    <input asp-for="UserName" class="form-control"/>
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="mt-2">
+                <input type="submit"  class="btn btn-success" value="Register" />
+            </div>
+        </form>
+    </div>
+</div>
